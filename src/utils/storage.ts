@@ -1,7 +1,10 @@
 import type { Song } from '../types';
 
+import { ALL_PRESETS } from '../data/presets';
+
 const STORAGE_KEY = '8bit_studio_songs';
-const SCHEMA_VERSION = 1;
+const INITIALIZED_KEY = '8bit_studio_initialized';
+const SCHEMA_VERSION = 2;
 
 interface StorageData {
   version: number;
@@ -48,4 +51,16 @@ export function deleteSong(id: string): void {
   const data = getStorageData();
   data.songs = data.songs.filter((s) => s.id !== id);
   setStorageData(data);
+}
+
+export function initializePresets(): void {
+  if (localStorage.getItem(INITIALIZED_KEY)) return;
+  const data = getStorageData();
+  for (const preset of ALL_PRESETS) {
+    if (!data.songs.find((s) => s.id === preset.id)) {
+      data.songs.push(preset);
+    }
+  }
+  setStorageData(data);
+  localStorage.setItem(INITIALIZED_KEY, '1');
 }

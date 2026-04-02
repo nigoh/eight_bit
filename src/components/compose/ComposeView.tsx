@@ -4,7 +4,9 @@ import { sequencer } from '../../audio/Sequencer';
 import { TrackSelector } from './TrackSelector';
 import { TransportBar } from './TransportBar';
 import { SequencerGrid } from './SequencerGrid';
+import { EffectsPanel } from './EffectsPanel';
 import { SaveLoadPanel } from '../shared/SaveLoadPanel';
+import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 
 export function ComposeView() {
   const song = useSongStore((s) => s.song);
@@ -16,13 +18,25 @@ export function ComposeView() {
   const setSongName = useSongStore((s) => s.setSongName);
   const setPlaying = useSongStore((s) => s.setPlaying);
   const setCurrentStep = useSongStore((s) => s.setCurrentStep);
+  const mutedChannels = useSongStore((s) => s.mutedChannels);
+  const soloChannel = useSongStore((s) => s.soloChannel);
 
-  // Set up sequencer step callback
+  useKeyboardShortcuts();
+
   useEffect(() => {
     sequencer.onStep((step) => {
       setCurrentStep(step);
     });
   }, [setCurrentStep]);
+
+  // Sync mute/solo to sequencer
+  useEffect(() => {
+    sequencer.setMutedChannels(mutedChannels);
+  }, [mutedChannels]);
+
+  useEffect(() => {
+    sequencer.setSoloChannel(soloChannel);
+  }, [soloChannel]);
 
   const handlePlay = useCallback(() => {
     setPlaying(true);
@@ -38,7 +52,6 @@ export function ComposeView() {
     sequencer.setLooping(!sequencer.looping);
   }, []);
 
-  // Stop sequencer when unmounting
   useEffect(() => {
     return () => {
       sequencer.stop();
@@ -54,7 +67,6 @@ export function ComposeView() {
       gap: 'var(--spacing-xs)',
       padding: 'var(--spacing-sm)',
     }}>
-      {/* Top controls */}
       <div style={{
         display: 'flex',
         gap: 'var(--spacing-sm)',
@@ -64,12 +76,12 @@ export function ComposeView() {
         <TrackSelector activeChannel={activeChannel} onSelect={setActiveChannel} />
       </div>
 
-      {/* Transport */}
       <TransportBar
         isPlaying={isPlaying}
         isLooping={sequencer.looping}
         bpm={song.bpm}
         songName={song.name}
+        song={song}
         onPlay={handlePlay}
         onStop={handleStop}
         onToggleLoop={handleToggleLoop}
@@ -77,10 +89,10 @@ export function ComposeView() {
         onSongNameChange={setSongName}
       />
 
-      {/* Sequencer Grid */}
+      <EffectsPanel activeChannel={activeChannel} />
+
       <SequencerGrid activeChannel={activeChannel} currentStep={currentStep} />
 
-      {/* Save/Load */}
       <SaveLoadPanel />
     </div>
   );

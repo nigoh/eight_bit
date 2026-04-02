@@ -18,7 +18,7 @@ export const MIN_BPM = 60;
 export const MAX_BPM = 200;
 
 // Noise channel drum names
-export const NOISE_NAMES = ['Kick', 'Snare', 'HiHat'] as const;
+export const NOISE_NAMES = ['Kick', 'Snare', 'HiHat', 'Tom', 'Clap', 'Cymbal'] as const;
 export const NOISE_COUNT = NOISE_NAMES.length;
 
 // MIDI note to frequency
@@ -39,6 +39,7 @@ export const CHANNEL_COLORS: Record<ChannelType, string> = {
   square2: '#00FF00',  // Green
   triangle: '#FF00FF', // Magenta
   noise: '#FF8800',    // Orange
+  sawtooth: '#FFFF00', // Yellow
 };
 
 // Channel display names
@@ -47,15 +48,16 @@ export const CHANNEL_NAMES: Record<ChannelType, string> = {
   square2: 'SQ2',
   triangle: 'TRI',
   noise: 'NOISE',
+  sawtooth: 'SAW',
 };
 
 // All channels in order
-export const CHANNELS: ChannelType[] = ['square1', 'square2', 'triangle', 'noise'];
+export const CHANNELS: ChannelType[] = ['square1', 'square2', 'triangle', 'noise', 'sawtooth'];
 
 // Rhythm game
-export const RHYTHM_LANES = 4;
-export const LANE_KEYS = ['d', 'f', 'j', 'k'] as const;
-export const LANE_KEY_LABELS = ['D', 'F', 'J', 'K'] as const;
+export const RHYTHM_LANES = 5;
+export const LANE_KEYS = ['d', 'f', 'g', 'j', 'k'] as const;
+export const LANE_KEY_LABELS = ['D', 'F', 'G', 'J', 'K'] as const;
 
 // Timing windows (in seconds)
 export const HIT_WINDOWS = {

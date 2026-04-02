@@ -1,4 +1,4 @@
-import type { Song } from '../types';
+import type { ChannelType, Song } from '../types';
 import { STEPS_PER_BEAT } from '../constants';
 import { audioEngine } from './AudioEngine';
 
@@ -11,6 +11,8 @@ class SequencerClass {
   private isPlaying: boolean = false;
   private isLooping: boolean = true;
   private stepCallback: StepCallback | null = null;
+  private mutedChannels: Set<ChannelType> = new Set();
+  private soloChannel: ChannelType | null = null;
 
   private readonly scheduleAheadTime = 0.1; // seconds
   private readonly timerInterval = 25; // ms
@@ -25,6 +27,14 @@ class SequencerClass {
 
   setLooping(value: boolean): void {
     this.isLooping = value;
+  }
+
+  setMutedChannels(muted: Set<ChannelType>): void {
+    this.mutedChannels = muted;
+  }
+
+  setSoloChannel(channel: ChannelType | null): void {
+    this.soloChannel = channel;
   }
 
   onStep(callback: StepCallback): void {
@@ -64,6 +74,11 @@ class SequencerClass {
     while (this.nextStepTime < audioEngine.currentTime + this.scheduleAheadTime) {
       // Schedule all notes at this step
       for (const track of song.tracks) {
+        // Skip muted tracks
+        if (this.mutedChannels.has(track.channel)) continue;
+        if (this.soloChannel && track.channel !== this.soloChannel) continue;
+        if (track.settings?.muted) continue;
+
         for (const note of track.notes) {
           if (note.step === this.currentStep) {
             audioEngine.playNote(
@@ -72,6 +87,7 @@ class SequencerClass {
               this.nextStepTime,
               noteDuration,
               note.velocity,
+              track.settings,
             );
           }
         }

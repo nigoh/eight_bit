@@ -1,11 +1,15 @@
+import { useState } from 'react';
+import type { Song } from '../../types';
 import { PixelButton } from '../PixelButton';
 import { MIN_BPM, MAX_BPM } from '../../constants';
+import { exportWav } from '../../audio/WavExporter';
 
 interface TransportBarProps {
   isPlaying: boolean;
   isLooping: boolean;
   bpm: number;
   songName: string;
+  song: Song;
   onPlay: () => void;
   onStop: () => void;
   onToggleLoop: () => void;
@@ -18,12 +22,24 @@ export function TransportBar({
   isLooping,
   bpm,
   songName,
+  song,
   onPlay,
   onStop,
   onToggleLoop,
   onBpmChange,
   onSongNameChange,
 }: TransportBarProps) {
+  const [exporting, setExporting] = useState(false);
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      await exportWav(song);
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <div style={{
       display: 'flex',
@@ -34,7 +50,6 @@ export function TransportBar({
       border: '2px solid var(--color-border)',
       flexWrap: 'wrap',
     }}>
-      {/* Play/Stop */}
       <div style={{ display: 'flex', gap: 'var(--spacing-xs)' }}>
         <PixelButton
           size="sm"
@@ -51,9 +66,16 @@ export function TransportBar({
         >
           ↻ LOOP
         </PixelButton>
+        <PixelButton
+          size="sm"
+          variant="secondary"
+          onClick={handleExport}
+          disabled={exporting}
+        >
+          {exporting ? '...' : '↓ WAV'}
+        </PixelButton>
       </div>
 
-      {/* BPM */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-xs)' }}>
         <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-dim)' }}>
           BPM
@@ -75,7 +97,6 @@ export function TransportBar({
         </span>
       </div>
 
-      {/* Song name */}
       <input
         type="text"
         value={songName}

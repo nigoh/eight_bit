@@ -4,6 +4,8 @@ import { Layout } from './components/Layout';
 import { ComposeView } from './components/compose/ComposeView';
 import { PlayView } from './components/play/PlayView';
 import { audioEngine } from './audio/AudioEngine';
+import { initializePresets } from './utils/storage';
+import { useSongStore } from './store/songStore';
 
 function App() {
   const [mode, setMode] = useState<AppMode>('compose');
@@ -15,6 +17,8 @@ function App() {
 
   const handleInitAudio = useCallback(() => {
     audioEngine.resume();
+    initializePresets();
+    useSongStore.getState().refreshSavedList();
     setAudioInitialized(true);
   }, []);
 

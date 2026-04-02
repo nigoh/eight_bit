@@ -1,5 +1,5 @@
 import type { GameNote } from '../types';
-import { CHANNEL_COLORS, CHANNELS, LANE_KEY_LABELS } from '../constants';
+import { CHANNEL_COLORS, CHANNELS, LANE_KEY_LABELS, RHYTHM_LANES } from '../constants';
 
 const HIT_ZONE_Y_RATIO = 0.85; // Hit zone at 85% from top
 const NOTE_HEIGHT = 16;
@@ -26,7 +26,7 @@ export function renderFrame(
 
   const width = canvas.width;
   const height = canvas.height;
-  const laneWidth = width / 4;
+  const laneWidth = width / RHYTHM_LANES;
   const hitZoneY = height * HIT_ZONE_Y_RATIO;
 
   const rc: RenderContext = { ctx, width, height, laneWidth, hitZoneY };
@@ -48,7 +48,7 @@ export function renderFrame(
 function drawLanes(rc: RenderContext): void {
   const { ctx, height, laneWidth } = rc;
 
-  for (let i = 1; i < 4; i++) {
+  for (let i = 1; i < RHYTHM_LANES; i++) {
     const x = i * laneWidth;
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
     ctx.lineWidth = 1;
@@ -122,7 +122,7 @@ function drawLaneLabels(rc: RenderContext): void {
   ctx.font = '14px "Press Start 2P"';
   ctx.textAlign = 'center';
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < RHYTHM_LANES; i++) {
     const x = i * laneWidth + laneWidth / 2;
     const color = CHANNEL_COLORS[CHANNELS[i]];
     ctx.fillStyle = color;

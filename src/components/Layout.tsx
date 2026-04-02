@@ -57,7 +57,7 @@ export function Layout({ mode, onModeChange, children }: LayoutProps) {
         textAlign: 'center',
         flexShrink: 0,
       }}>
-        {mode === 'play' ? 'D F J K - HIT THE NOTES!' : 'CLICK GRID TO PLACE NOTES'}
+        {mode === 'play' ? 'D F G J K - HIT THE NOTES!' : 'SPACE=PLAY 1-5=TRACK SHIFT+CLICK=SELECT CTRL+C/V=COPY/PASTE'}
       </footer>
     </div>
   );
