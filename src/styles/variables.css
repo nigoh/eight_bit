@@ -1,0 +1,43 @@
+:root {
+  /* NES-inspired color palette */
+  --color-bg: #0F0F0F;
+  --color-bg-light: #1A1A2E;
+  --color-bg-panel: #16213E;
+  --color-border: #0F3460;
+  --color-border-light: #533483;
+  --color-text: #E0E0E0;
+  --color-text-dim: #888888;
+  --color-accent: #E94560;
+  --color-accent-hover: #FF6B81;
+
+  /* Channel colors */
+  --color-sq1: #00FFFF;
+  --color-sq2: #00FF00;
+  --color-tri: #FF00FF;
+  --color-noise: #FF8800;
+
+  /* Judgment colors */
+  --color-perfect: #FFD700;
+  --color-great: #00FF00;
+  --color-good: #00BFFF;
+  --color-miss: #FF4444;
+
+  /* Grid */
+  --grid-cell-size: 18px;
+  --grid-gap: 1px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Font */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-size-xs: 8px;
+  --font-size-sm: 10px;
+  --font-size-md: 12px;
+  --font-size-lg: 16px;
+  --font-size-xl: 24px;
+}
